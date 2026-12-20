@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#0C0A17</color>
+    <color name="velvet">#6A1128</color>
+    <color name="velvet_deep">#2B0713</color>
+    <color name="bulb">#FFD166</color>
+    <color name="brass">#C9973F</color>
+    <color name="cream">#FFF1CF</color>
+</resources>

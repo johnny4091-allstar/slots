@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.marqueenights.slots'
+    compileSdk 36
+
+    defaultConfig {
+        // Placeholder id: change to a domain you own before a Play Store release (it cannot change afterwards).
+        applicationId 'app.marqueenights.slots'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0-preview'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// The game itself is the static site in ../web. It is copied into the APK as assets/www
+// and served to the WebView from there, so the app works fully offline.
+def webAssets = layout.buildDirectory.dir('generated/webAssets')
+def syncWebAssets = tasks.register('syncWebAssets', Sync) {
+    from("$rootDir/../web") {
+        // dev-only pages
+        exclude '**/gallery.html', '**/soundboard.html'
+    }
+    into(webAssets.map { it.dir('www') })
+}
+android.sourceSets.main.assets.srcDir(webAssets)
+tasks.named('preBuild') { dependsOn(syncWebAssets) }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core:1.16.0'
+}
